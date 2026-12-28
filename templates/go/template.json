@@ -1,0 +1,236 @@
+{
+  "description": "The xph Laravel Starter Kit: login, registration, password reset, email verification, two-factor authentication and settings.",
+  "files": [
+    ".prettierrc",
+    "database/migrations/2025_08_14_170933_add_two_factor_to_users_table.go",
+    "handlers/dashboard/dashboard.go",
+    "handlers/home/home.go",
+    "handlers/page/page.go",
+    "handlers/passwords/passwords.go",
+    "handlers/passwords/reset.go",
+    "handlers/registrations/registrations.go",
+    "handlers/sessions/sessions.go",
+    "handlers/settings/appearance.go",
+    "handlers/settings/profile.go",
+    "handlers/settings/security.go",
+    "handlers/twofactor/twofactor.go",
+    "handlers/verification/verification.go",
+    "lang/en.json",
+    "lang/lang.go",
+    "models/user_auth.go",
+    "postcss.config.js",
+    "resources/xph/Dashboard.xph",
+    "resources/xph/Welcome.xph",
+    "resources/xph/app.css",
+    "resources/xph/auth/ConfirmPassword.xph",
+    "resources/xph/auth/ForgotPassword.xph",
+    "resources/xph/auth/Login.xph",
+    "resources/xph/auth/Register.xph",
+    "resources/xph/auth/ResetPassword.xph",
+    "resources/xph/auth/TwoFactorChallenge.xph",
+    "resources/xph/auth/VerifyEmail.xph",
+    "resources/xph/components/AppLogoIcon.xph",
+    "resources/xph/components/Button.xph",
+    "resources/xph/components/Heading.xph",
+    "resources/xph/components/Icon.xph",
+    "resources/xph/components/Input.xph",
+    "resources/xph/components/InputError.xph",
+    "resources/xph/components/Label.xph",
+    "resources/xph/components/Modal.xph",
+    "resources/xph/components/OtpInput.xph",
+    "resources/xph/components/PasswordInput.xph",
+    "resources/xph/components/PlaceholderPattern.xph",
+    "resources/xph/components/SidebarLink.xph",
+    "resources/xph/components/Status.xph",
+    "resources/xph/components/TextLink.xph",
+    "resources/xph/components/UserInfo.xph",
+    "resources/xph/laravel.js",
+    "resources/xph/layouts/App.xph",
+    "resources/xph/layouts/Auth.xph",
+    "resources/xph/layouts/Html.xph",
+    "resources/xph/layouts/Settings.xph",
+    "resources/xph/layouts/Sidebar.xph",
+    "resources/xph/settings/Appearance.xph",
+    "resources/xph/settings/DeleteAccount.xph",
+    "resources/xph/settings/Profile.xph",
+    "resources/xph/settings/RecoveryCodes.xph",
+    "resources/xph/settings/Security.xph",
+    "resources/xph/settings/TwoFactor.xph",
+    "resources/xph/types.ts",
+    "routes/auth.go",
+    "tests/feature/auth_test.go",
+    "tests/feature/home_test.go",
+    "tests/feature/profile_test.go",
+    "tests/feature/security_test.go",
+    "tests/feature/two_factor_test.go",
+    "xph.config.ts"
+  ],
+  "target": "go",
+  "srcDir": "resources/xph",
+  "output": "`views/` (`*.xph.go` and `assets/`)",
+  "scripts": {
+    "dev:xph": "xph dev",
+    "xph:build": "xph build",
+    "xph:check": "xph check",
+    "xph:components": "xph components",
+    "format": "prettier --write 'resources/xph/**/*.xph'",
+    "format:check": "prettier --check 'resources/xph/**/*.xph'"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.0",
+    "@types/alpinejs": "^3.17.0",
+    "alpinejs": "^3.17.0",
+    "prettier": "^3.9.10",
+    "prettier-plugin-xph": "^0.2.0",
+    "tailwindcss": "^4.3.0",
+    "xph-laravel": "^0.1.0"
+  },
+  "agents": "### xph Laravel Starter Kit\n\n- `laravel.js` has Laravel's helpers for components. Tailwind CSS is set up in `app.css`, and Alpine in `layouts/Html.xph`.\n- Run `npm run xph:build` after changing a component's props, unless `laravel dev` is running.\n- Render a page with `page.Render(r, views.Login, views.LoginProps{...})`. `handlers/page` also gives the errors, old input and status that pages with a form need.",
+  "next": [
+    {
+      "unless": {
+        "files": [
+          "routes/web.go"
+        ],
+        "matches": "authRoutes\\(route\\)"
+      },
+      "say": [
+        "# add the routes to Web in routes/web.go:",
+        "#   authRoutes(route)"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "after": "^func Web\\(route \\*routing\\.Router[^)]*\\)\\s*\\{\\s*$",
+            "text": "\tauthRoutes(route)\n"
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "routes/web.go"
+        ],
+        "matches": "home\\.Show"
+      },
+      "say": [
+        "# show the welcome page, in routes/web.go, with \"app/handlers/home\" in place of \"app/handlers/welcome\":",
+        "#   route.Get(\"/\", home.Show)"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "replace": "\"app/handlers/welcome\"([\\s\\S]*?)welcome\\.Show\\b",
+            "text": "\"app/handlers/home\"$1home.Show"
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "bootstrap/app.go"
+        ],
+        "matches": "^\\s*Translations:"
+      },
+      "say": [
+        "# in bootstrap/app.go, import app/lang and add to laravel.Options:",
+        "#   Translations: lang.Files,"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "replace": "^\\t\"app/jobs\"\\n([\\s\\S]*?)^\\t\\tViews: resources\\.Views,$",
+            "text": "\t\"app/jobs\"\n\t\"app/lang\"\n$1\t\tViews: resources.Views,\n\n\t\tTranslations: lang.Files,"
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "models/user.go"
+        ],
+        "matches": "^\\s*TwoFactor\\s"
+      },
+      "say": [
+        "# in models/user.go, import go.laravel.com/crypt and add to User:",
+        "#   TwoFactor *crypt.Encrypted[auth.TwoFactorCredentials] `json:\"-\"`"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "replace": "\"go\\.laravel\\.com/auth\"([\\s\\S]*?)^\\tUpdatedAt(.*)$",
+            "text": "\"go.laravel.com/auth\"\n\t\"go.laravel.com/crypt\"$1\tUpdatedAt$2\n\n\tTwoFactor *crypt.Encrypted[auth.TwoFactorCredentials] `json:\"-\"`"
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "database/migrations/migrations.go"
+        ],
+        "matches": "addTwoFactorToUsersTable"
+      },
+      "say": [
+        "# in database/migrations/migrations.go, add to All:",
+        "#   {Name: \"2025_08_14_170933_add_two_factor_to_users_table\", Run: addTwoFactorToUsersTable},"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "after": "^\\t\\{Name: ",
+            "text": "{Name: \"2025_08_14_170933_add_two_factor_to_users_table\", Run: addTwoFactorToUsersTable},"
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "tests/feature/welcome_test.go"
+        ],
+        "matches": "AssertSee\\(\"Documentation\"\\)"
+      },
+      "say": [
+        "# / is no longer an Inertia page: in tests/feature/welcome_test.go, replace AssertInertia and AssertProp with:",
+        "#   AssertSee(\"Documentation\")"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "replace": "\\tlaravel \"go\\.laravel\\.com\"\\n\\n([\\s\\S]*?)\\.AssertInertia\\(\"Welcome\"\\)\\.AssertProp\\(\"laravelVersion\", laravel\\.Version\\)",
+            "text": "$1.AssertSee(\"Documentation\")"
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "package.json"
+        ],
+        "matches": "npm run dev:xph"
+      },
+      "say": [
+        "# regenerate the views package on changes: in package.json's dev script, add",
+        "#   \"npm run dev:xph\" to concurrently"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "replace": "(\"dev\":\\s*\"concurrently [^\"\\\\]*?--names )([^ \"]+)( --prefix-colors )([^ \"]+)((?:[^\"\\\\]|\\\\.)*)\"",
+            "text": "$1$2,xph$3$4,yellow$5 \\\"npm run dev:xph\\\"\""
+          }
+        ]
+      }
+    },
+    "npm install",
+    "go get github.com/sijad/xph/packages/xph-go golang.org/x/net@latest",
+    "npx xph build",
+    "laravel migrate",
+    "laravel dev   # then open /register"
+  ]
+}

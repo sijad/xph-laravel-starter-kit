@@ -1,0 +1,18 @@
+{
+  "name": "xph-laravel-starter-kit",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "sync:check": "node scripts/sync.mjs --check",
+    "try": "node scripts/try.mjs",
+    "add": "node scripts/add.mjs",
+    "format": "node scripts/format.mjs",
+    "format:check": "node scripts/format.mjs --check"
+  },
+  "devDependencies": {
+    "prettier": "^3.9.10",
+    "prettier-plugin-xph": "^0.2.0"
+  }
+}

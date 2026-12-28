@@ -1,0 +1,56 @@
+---
+export interface Props {
+  variant?: "default" | "destructive" | "outline" | "secondary" | "ghost";
+  size?: "default" | "sm";
+  type?: "button" | "submit";
+  /** Makes it a link. */
+  href?: string;
+  current?: boolean;
+  class?: string;
+  /** An Alpine expression to run on click. */
+  click?: string;
+}
+
+const base =
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-md text-sm font-medium whitespace-nowrap outline-none transition-[color,box-shadow] disabled:pointer-events-none disabled:opacity-50 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50";
+const variants: Record<string, string> = {
+  default: "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90",
+  destructive:
+    "bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
+  outline:
+    "border border-input bg-background shadow-xs hover:bg-accent hover:text-accent-foreground",
+  secondary:
+    "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80",
+  ghost: "hover:bg-accent hover:text-accent-foreground",
+};
+const sizes: Record<string, string> = {
+  default: "h-9 px-4 py-2",
+  sm: "h-8 px-3",
+};
+---
+
+{props.href ? (
+  <a
+    href={props.href}
+    aria-current={props.current ? "page" : undefined}
+    class:list={[
+      base,
+      variants[props.variant ?? "default"],
+      sizes[props.size ?? "default"],
+      props.current && "bg-muted",
+      props.class,
+    ]}
+    ><slot
+  /></a>
+) : (
+  <button
+    type={props.type ?? "submit"}
+    x-on:click={props.click}
+    class:list={[
+      base,
+      variants[props.variant ?? "default"],
+      sizes[props.size ?? "default"],
+      props.class,
+    ]}
+  ><slot /></button>
+)}

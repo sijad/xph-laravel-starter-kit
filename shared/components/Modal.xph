@@ -1,0 +1,39 @@
+---
+import { Lang } from "../laravel.js";
+import Icon from "./Icon.xph";
+
+export interface Props {
+  /** Open it with `$dispatch('open-modal', name)`, and close it with `$dispatch('close')`. */
+  name: string;
+  show?: boolean;
+}
+---
+
+<div
+  x-data={`{ show: ${props.show ? "true" : "false"} }`}
+  data-modal={props.name}
+  x-on:open-modal.window="if ($event.detail === $root.dataset.modal) show = true"
+  x-on:close.stop="show = false"
+>
+  <!-- A dialog keeps the focus inside, closes with Escape and gives the focus back. -->
+  <dialog
+    x-ref="dialog"
+    x-effect="show ? $refs.dialog.open || $refs.dialog.showModal() : $refs.dialog.close()"
+    x-on:close="show = false"
+    x-on:click.self="show = false"
+    aria-labelledby={`${props.name}-title`}
+    class="m-auto w-full max-w-[calc(100%-2rem)] rounded-lg border bg-background text-foreground shadow-lg backdrop:bg-black/80 sm:max-w-lg"
+  >
+    <div class="relative p-6">
+      <slot />
+      <button
+        type="button"
+        x-on:click="show = false"
+        aria-label={Lang.t("Close")}
+        class="absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
+      >
+        <Icon name="x" />
+      </button>
+    </div>
+  </dialog>
+</div>

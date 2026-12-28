@@ -1,0 +1,72 @@
+---
+import Button from "../components/Button.xph";
+import Input from "../components/Input.xph";
+import InputError from "../components/InputError.xph";
+import Label from "../components/Label.xph";
+import PasswordInput from "../components/PasswordInput.xph";
+import Status from "../components/Status.xph";
+import TextLink from "../components/TextLink.xph";
+import { Form, Lang, Route } from "../laravel.js";
+import Auth from "../layouts/Auth.xph";
+import type { FormState } from "../types";
+
+export interface Props extends FormState {}
+---
+
+<Auth
+  title={Lang.t("Log in")}
+  heading={Lang.t("Log in to your account")}
+  description={Lang.t("Enter your email and password below to log in")}
+>
+  <Status message={props.status} />
+  <form method="post" action={Route.url("/login")} class="grid gap-6">
+    {Form.csrf()}
+    <div class="grid gap-2">
+      <Label for="email" value={Lang.t("Email address")} />
+      <Input
+        id="email"
+        name="email"
+        value={props.old.email}
+        type="email"
+        placeholder="email@example.com"
+        autocomplete="email"
+        required
+        autofocus
+        invalid={!!props.errors.email}
+      />
+      <InputError messages={props.errors.email} />
+    </div>
+    <div class="grid gap-2">
+      <div class="flex items-center">
+        <Label for="password" value={Lang.t("Password")} />
+        <TextLink href={Route.url("/forgot-password")} class="ml-auto text-sm"
+          >{Lang.t("Forgot your password?")}</TextLink
+        >
+      </div>
+      <PasswordInput
+        id="password"
+        name="password"
+        autocomplete="current-password"
+        placeholder={Lang.t("Password")}
+        required
+        invalid={!!props.errors.password}
+      />
+      <InputError messages={props.errors.password} />
+    </div>
+    <div class="flex items-center space-x-3">
+      <input
+        id="remember"
+        type="checkbox"
+        name="remember"
+        value="1"
+        class="size-4 rounded-sm accent-primary"
+      />
+      <Label for="remember" value={Lang.t("Remember me")} />
+    </div>
+    <Button class="mt-4 w-full">{Lang.t("Log in")}</Button>
+  </form>
+  <p class="text-center text-sm text-muted-foreground">
+    {Lang.t("Don't have an account?")}
+    <TextLink href={Route.url("/register")}>{Lang.t("Sign up")}</TextLink>
+  </p>
+</Auth>

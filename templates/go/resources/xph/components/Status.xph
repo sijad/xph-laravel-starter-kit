@@ -1,0 +1,12 @@
+---
+export interface Props {
+  message?: string;
+}
+---
+
+{props.message && <p
+  class="text-center text-sm font-medium text-green-600"
+  role="status"
+>
+  {props.message}
+</p>}

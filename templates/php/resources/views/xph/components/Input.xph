@@ -1,0 +1,26 @@
+---
+export interface Props {
+  id: string;
+  name: string;
+  type?: "text" | "email";
+  value?: string;
+  autocomplete?: string;
+  placeholder?: string;
+  required?: boolean;
+  autofocus?: boolean;
+  invalid?: boolean;
+}
+---
+
+<input
+  id={props.id}
+  name={props.name}
+  type={props.type ?? "text"}
+  value={props.value}
+  autocomplete={props.autocomplete}
+  placeholder={props.placeholder}
+  required={props.required}
+  autofocus={props.autofocus}
+  aria-invalid={props.invalid ? "true" : undefined}
+  class="h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-xs outline-none transition-[color,box-shadow] placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 md:text-sm"
+/>

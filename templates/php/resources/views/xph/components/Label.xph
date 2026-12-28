@@ -1,0 +1,14 @@
+---
+export interface Props {
+  for: string;
+  value: string;
+  class?: string;
+}
+---
+
+<label
+  for={props.for}
+  class="text-sm leading-none font-medium"
+  class:list={[props.class]}
+  >{props.value}</label
+>

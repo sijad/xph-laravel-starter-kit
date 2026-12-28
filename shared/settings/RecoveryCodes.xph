@@ -1,0 +1,64 @@
+---
+import Button from "../components/Button.xph";
+import Icon from "../components/Icon.xph";
+import { Form, Lang, Route } from "../laravel.js";
+
+export interface Props {
+  codes: string[];
+  show: boolean;
+}
+---
+
+<div
+  class="space-y-6 rounded-xl border bg-card p-6 text-card-foreground shadow-sm"
+  x-data={`{ shown: ${props.show ? "true" : "false"} }`}
+>
+  <div class="space-y-1.5">
+    <h3 class="flex items-center gap-3 leading-none font-semibold">
+      <Icon name="lock-keyhole" />{Lang.t("2FA recovery codes")}
+    </h3>
+    <p class="text-sm text-muted-foreground">
+      {Lang.t(
+        "Recovery codes let you regain access if you lose your 2FA device. Store them in a secure password manager.",
+      )}
+    </p>
+  </div>
+
+  <div
+    class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+  >
+    <Button type="button" class="w-fit" click="shown = ! shown">
+      <span x-show="! shown" class="flex items-center gap-2"
+        ><Icon name="eye" />{Lang.t("View recovery codes")}</span
+      >
+      <span x-show="shown" x-cloak class="flex items-center gap-2"
+        ><Icon name="eye-off" />{Lang.t("Hide recovery codes")}</span
+      >
+    </Button>
+    <form
+      method="post"
+      action={Route.url("/user/two-factor-recovery-codes")}
+      x-show="shown"
+      x-cloak
+    >
+      {Form.csrf()}
+      <Button variant="secondary"
+        ><Icon name="refresh-cw" />{Lang.t("Regenerate codes")}</Button
+      >
+    </form>
+  </div>
+
+  <div x-show="shown" x-cloak class="space-y-3">
+    <ul
+      class="grid gap-1 rounded-lg bg-muted p-4 font-mono text-sm"
+      aria-label={Lang.t("Recovery codes")}
+    >
+      {props.codes.map((code) => <li>{code}</li>)}
+    </ul>
+    <p class="text-xs text-muted-foreground">
+      {Lang.t(
+        "Each recovery code can be used once to access your account and will be removed after use. If you need more, regenerate them above.",
+      )}
+    </p>
+  </div>
+</div>

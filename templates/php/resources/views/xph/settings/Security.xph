@@ -1,0 +1,97 @@
+---
+import Button from "../components/Button.xph";
+import Heading from "../components/Heading.xph";
+import InputError from "../components/InputError.xph";
+import Label from "../components/Label.xph";
+import PasswordInput from "../components/PasswordInput.xph";
+import { Form, Lang, Route } from "../laravel.js";
+import Settings from "../layouts/Settings.xph";
+import type { TwoFactorSetup, User } from "../types";
+import TwoFactor from "./TwoFactor.xph";
+
+export interface Props {
+  user: User;
+  errors: Record<string, string[]>;
+  status?: string;
+  /** Set until the setup is confirmed. */
+  setup?: TwoFactorSetup;
+  setupErrors: Record<string, string[]>;
+  /** Set when two-factor authentication is on. */
+  recoveryCodes?: string[];
+}
+---
+
+<Settings
+  user={props.user}
+  title={Lang.t("Security settings")}
+  current="security"
+>
+  <section class="space-y-6">
+    <Heading
+      title={Lang.t("Update password")}
+      description={Lang.t(
+        "Ensure your account is using a long, random password to stay secure",
+      )}
+    />
+    <form
+      method="post"
+      action={Route.url("/settings/password")}
+      class="space-y-6"
+    >
+      {Form.csrf()}
+      {Form.method("PUT")}
+      <div class="grid gap-2">
+        <Label for="current_password" value={Lang.t("Current password")} />
+        <PasswordInput
+          id="current_password"
+          name="current_password"
+          autocomplete="current-password"
+          placeholder={Lang.t("Current password")}
+          required
+          invalid={!!props.errors.current_password}
+        />
+        <InputError messages={props.errors.current_password} />
+      </div>
+      <div class="grid gap-2">
+        <Label for="password" value={Lang.t("New password")} />
+        <PasswordInput
+          id="password"
+          name="password"
+          autocomplete="new-password"
+          placeholder={Lang.t("New password")}
+          required
+          invalid={!!props.errors.password}
+        />
+        <InputError messages={props.errors.password} />
+      </div>
+      <div class="grid gap-2">
+        <Label for="password_confirmation" value={Lang.t("Confirm password")} />
+        <PasswordInput
+          id="password_confirmation"
+          name="password_confirmation"
+          autocomplete="new-password"
+          placeholder={Lang.t("Confirm password")}
+          required
+          invalid={!!props.errors.password_confirmation}
+        />
+        <InputError messages={props.errors.password_confirmation} />
+      </div>
+      <div class="flex items-center gap-4">
+        <Button>{Lang.t("Save")}</Button>
+        {props.status === "password-updated" && <p
+          class="text-sm text-muted-foreground"
+          role="status"
+        >
+          {Lang.t("Saved.")}
+        </p>}
+      </div>
+    </form>
+  </section>
+
+  <TwoFactor
+    setup={props.setup}
+    errors={props.setupErrors}
+    recoveryCodes={props.recoveryCodes}
+    status={props.status}
+  />
+</Settings>

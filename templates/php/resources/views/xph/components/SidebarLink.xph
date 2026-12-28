@@ -1,0 +1,18 @@
+---
+export interface Props {
+  href: string;
+  title: string;
+  current?: boolean;
+  external?: boolean;
+}
+---
+
+<a
+  href={props.href}
+  title={props.title}
+  target={props.external ? "_blank" : undefined}
+  rel={props.external ? "noopener noreferrer" : undefined}
+  aria-current={props.current ? "page" : undefined}
+  class="flex h-8 w-full items-center gap-2 overflow-hidden rounded-md p-2 text-sm whitespace-nowrap ring-sidebar-ring outline-hidden transition-[width] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 aria-[current=page]:bg-sidebar-accent aria-[current=page]:font-medium collapsed:w-8 [&>svg]:shrink-0"
+  ><slot /><span class="truncate">{props.title}</span></a
+>

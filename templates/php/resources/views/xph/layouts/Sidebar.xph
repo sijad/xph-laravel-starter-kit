@@ -1,0 +1,116 @@
+---
+import AppLogoIcon from "../components/AppLogoIcon.xph";
+import Icon from "../components/Icon.xph";
+import SidebarLink from "../components/SidebarLink.xph";
+import UserInfo from "../components/UserInfo.xph";
+import { App, Form, Lang, Route } from "../laravel.js";
+import type { User } from "../types";
+
+export interface Props {
+  user: User;
+  current: "dashboard" | "settings";
+}
+
+const item =
+  "flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-hidden hover:bg-accent focus-visible:bg-accent [&>svg]:text-muted-foreground";
+---
+
+<!-- A drawer on small screens, and collapsible to its icons on others. -->
+<div
+  x-show="drawer"
+  x-cloak
+  x-transition.opacity
+  x-on:click="drawer = false"
+  class="fixed inset-0 z-20 bg-black/80 md:hidden"
+></div>
+
+<div
+  id="sidebar"
+  class="fixed inset-y-0 left-0 z-30 flex w-72 flex-col bg-sidebar text-sidebar-foreground transition-[width,translate,visibility] duration-200 ease-linear max-md:invisible max-md:-translate-x-full md:w-64 md:p-2 collapsed:w-16"
+  x-bind:class="drawer && 'max-md:visible! max-md:translate-x-0!'"
+>
+  <div class="p-2">
+    <a
+      href={Route.url("/dashboard")}
+      class="flex h-12 items-center gap-2 overflow-hidden rounded-md p-2 ring-sidebar-ring outline-hidden hover:bg-sidebar-accent focus-visible:ring-2 collapsed:h-8 collapsed:p-0"
+    >
+      <span
+        class="flex size-8 shrink-0 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground"
+      >
+        <AppLogoIcon class="size-5 fill-current text-white dark:text-black" />
+      </span>
+      <span class="truncate text-sm font-semibold">{App.name()}</span>
+    </a>
+  </div>
+
+  <nav class="flex-1 overflow-y-auto px-2" aria-label={Lang.t("Main")}>
+    <p
+      class="flex h-8 items-center overflow-hidden px-2 text-xs font-medium text-sidebar-foreground/70 collapsed:invisible collapsed:-mt-8"
+    >
+      {Lang.t("Platform")}
+    </p>
+    <SidebarLink
+      href={Route.url("/dashboard")}
+      title={Lang.t("Dashboard")}
+      current={props.current === "dashboard"}
+    >
+      <Icon name="layout-grid" />
+    </SidebarLink>
+  </nav>
+
+  <div class="flex flex-col gap-2 p-2">
+    <SidebarLink href="https://xph.js.org" title={Lang.t("xph")} external>
+      <Icon name="code-xml" />
+    </SidebarLink>
+    <SidebarLink
+      href="https://laravel.com/docs"
+      title={Lang.t("Documentation")}
+      external
+    >
+      <Icon name="book-open" />
+    </SidebarLink>
+
+    <div
+      class="relative"
+      x-data="{ open: false }"
+      x-on:click.outside="open = false"
+      x-on:keydown.escape="open = false; $refs.trigger.focus()"
+    >
+      <button
+        type="button"
+        x-ref="trigger"
+        x-on:click="open = ! open"
+        x-bind:aria-expanded="open"
+        aria-label={Lang.t("Account")}
+        class="flex h-12 w-full items-center gap-2 overflow-hidden rounded-md p-2 ring-sidebar-ring outline-hidden hover:bg-sidebar-accent focus-visible:ring-2 aria-expanded:bg-sidebar-accent collapsed:h-8 collapsed:p-0"
+      >
+        <UserInfo user={props.user} />
+        <Icon name="chevrons-up-down" class="ml-auto size-4 shrink-0" />
+      </button>
+
+      <div
+        x-show="open"
+        x-cloak
+        x-transition.opacity.duration.100ms
+        class="absolute bottom-full left-0 mb-1 w-full min-w-56 rounded-lg border bg-popover p-1 text-popover-foreground shadow-md"
+      >
+        <div class="flex items-center gap-2 px-1 py-1.5">
+          <UserInfo user={props.user} email />
+        </div>
+        <hr class="-mx-1 my-1" />
+        <a href={Route.url("/settings/profile")} class={item}>
+          <Icon name="settings" />
+          {Lang.t("Settings")}
+        </a>
+        <hr class="-mx-1 my-1" />
+        <form method="post" action={Route.url("/logout")}>
+          {Form.csrf()}
+          <button type="submit" class={item}>
+            <Icon name="log-out" />
+            {Lang.t("Log out")}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

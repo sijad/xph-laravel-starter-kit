@@ -1,0 +1,380 @@
+{
+  "description": "The xph Laravel Starter Kit: login, registration, password reset, email verification, two-factor authentication and settings.",
+  "files": [
+    ".prettierrc",
+    "database/migrations/2025_08_14_170933_add_two_factor_to_users_table.rs",
+    "lang/en.json",
+    "postcss.config.js",
+    "resources/xph/Dashboard.xph",
+    "resources/xph/Welcome.xph",
+    "resources/xph/app.css",
+    "resources/xph/auth/ConfirmPassword.xph",
+    "resources/xph/auth/ForgotPassword.xph",
+    "resources/xph/auth/Login.xph",
+    "resources/xph/auth/Register.xph",
+    "resources/xph/auth/ResetPassword.xph",
+    "resources/xph/auth/TwoFactorChallenge.xph",
+    "resources/xph/auth/VerifyEmail.xph",
+    "resources/xph/components/AppLogoIcon.xph",
+    "resources/xph/components/Button.xph",
+    "resources/xph/components/Heading.xph",
+    "resources/xph/components/Icon.xph",
+    "resources/xph/components/Input.xph",
+    "resources/xph/components/InputError.xph",
+    "resources/xph/components/Label.xph",
+    "resources/xph/components/Modal.xph",
+    "resources/xph/components/OtpInput.xph",
+    "resources/xph/components/PasswordInput.xph",
+    "resources/xph/components/PlaceholderPattern.xph",
+    "resources/xph/components/SidebarLink.xph",
+    "resources/xph/components/Status.xph",
+    "resources/xph/components/TextLink.xph",
+    "resources/xph/components/UserInfo.xph",
+    "resources/xph/laravel.js",
+    "resources/xph/layouts/App.xph",
+    "resources/xph/layouts/Auth.xph",
+    "resources/xph/layouts/Html.xph",
+    "resources/xph/layouts/Settings.xph",
+    "resources/xph/layouts/Sidebar.xph",
+    "resources/xph/settings/Appearance.xph",
+    "resources/xph/settings/DeleteAccount.xph",
+    "resources/xph/settings/Profile.xph",
+    "resources/xph/settings/RecoveryCodes.xph",
+    "resources/xph/settings/Security.xph",
+    "resources/xph/settings/TwoFactor.xph",
+    "resources/xph/types.ts",
+    "src/http/handlers/dashboard.rs",
+    "src/http/handlers/home.rs",
+    "src/http/handlers/passwords.rs",
+    "src/http/handlers/registrations.rs",
+    "src/http/handlers/sessions.rs",
+    "src/http/handlers/settings/appearance.rs",
+    "src/http/handlers/settings/mod.rs",
+    "src/http/handlers/settings/profile.rs",
+    "src/http/handlers/settings/security.rs",
+    "src/http/handlers/two_factor.rs",
+    "src/http/handlers/verification.rs",
+    "src/http/page.rs",
+    "src/routes/auth.rs",
+    "tests/auth.rs",
+    "tests/home.rs",
+    "tests/profile.rs",
+    "tests/security.rs",
+    "tests/two_factor.rs",
+    "xph.config.ts"
+  ],
+  "target": "rust",
+  "srcDir": "resources/xph",
+  "output": "cargo's `OUT_DIR` (written by `build.rs`)",
+  "scripts": {
+    "dev:xph": "xph dev --cargo",
+    "xph:check": "xph check",
+    "xph:components": "xph components",
+    "format": "prettier --write 'resources/xph/**/*.xph'",
+    "format:check": "prettier --check 'resources/xph/**/*.xph'"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.0",
+    "@types/alpinejs": "^3.17.0",
+    "alpinejs": "^3.17.0",
+    "prettier": "^3.9.10",
+    "prettier-plugin-xph": "^0.2.0",
+    "tailwindcss": "^4.3.0",
+    "xph-laravel": "^0.1.0"
+  },
+  "agents": "### xph Laravel Starter Kit\n\n- `laravel.js` has Laravel's helpers for components. Tailwind CSS is set up in `app.css`, and Alpine in `layouts/Html.xph`.\n- Render a page with `page::render::<views::Login>(&views::auth_login::Props { ... })`. `src/http/page.rs` also gives the errors, old input and status that pages with a form need.",
+  "next": [
+    {
+      "unless": {
+        "files": [
+          "Cargo.toml"
+        ],
+        "matches": "^\\[dependencies\\][^\\[]*^xph\\s*="
+      },
+      "say": [
+        "cargo add xph"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "after": "^\\[dependencies\\]\\s*$",
+            "text": "xph = \"0.2.6\""
+          },
+          {
+            "at": "end",
+            "text": "\n[dependencies]\nxph = \"0.2.6\""
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "Cargo.toml"
+        ],
+        "matches": "^\\[build-dependencies\\][^\\[]*^xph\\s*="
+      },
+      "say": [
+        "cargo add --build xph --features build"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "after": "^\\[build-dependencies\\]\\s*$",
+            "text": "xph = { version = \"0.2.6\", features = [\"build\"] }"
+          },
+          {
+            "at": "end",
+            "text": "\n[build-dependencies]\nxph = { version = \"0.2.6\", features = [\"build\"] }"
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "build.rs"
+        ],
+        "matches": "xph::build"
+      },
+      "say": [
+        "# compile the components in build.rs's main():",
+        "#   xph::build::Builder::new().build();"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "after": "^fn main\\(\\)\\s*\\{\\s*$",
+            "text": "    xph::build::Builder::new().build();"
+          }
+        ],
+        "create": "//! Compiles the components in `resources/xph` into `OUT_DIR` on `cargo build`.\nfn main() {\n    xph::build::Builder::new().build();\n}\n"
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "package.json"
+        ],
+        "matches": "--watch resources/xph"
+      },
+      "say": [
+        "# restart the server when components change: in package.json's dev:server script, add",
+        "#   --watch resources/xph, and xph to --ext"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "replace": "(\"dev:server\":\\s*\"nodemon )((?:[^\"\\\\]|\\\\.)*?--ext )",
+            "text": "$1--watch resources/xph $2xph,"
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "package.json"
+        ],
+        "matches": "npm run dev:xph"
+      },
+      "say": [
+        "# live reload pages when components change: in package.json's dev script, add",
+        "#   \"npm run dev:xph\" to concurrently"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "replace": "(\"dev\":\\s*\"concurrently [^\"\\\\]*?--names )([^ \"]+)( --prefix-colors )([^ \"]+)((?:[^\"\\\\]|\\\\.)*)\"",
+            "text": "$1$2,xph$3$4,yellow$5 \\\"npm run dev:xph\\\"\""
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "src/http/handlers/mod.rs"
+        ],
+        "matches": "^pub mod sessions;"
+      },
+      "say": [
+        "# declare the handlers, in src/http/handlers/mod.rs:",
+        "#   pub mod dashboard;",
+        "#   pub mod home;",
+        "#   pub mod passwords;",
+        "#   pub mod registrations;",
+        "#   pub mod sessions;",
+        "#   pub mod settings;",
+        "#   pub mod two_factor;",
+        "#   pub mod verification;"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "before": "^pub mod ",
+            "text": "pub mod dashboard;\npub mod home;\npub mod passwords;\npub mod registrations;\npub mod sessions;\npub mod settings;\npub mod two_factor;\npub mod verification;"
+          },
+          {
+            "at": "end",
+            "text": "pub mod dashboard;\npub mod home;\npub mod passwords;\npub mod registrations;\npub mod sessions;\npub mod settings;\npub mod two_factor;\npub mod verification;"
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "src/http/mod.rs"
+        ],
+        "matches": "^pub mod page;"
+      },
+      "say": [
+        "# declare the module, in src/http/mod.rs:",
+        "#   pub mod page;"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "after": "^pub mod ",
+            "text": "pub mod page;"
+          },
+          {
+            "at": "end",
+            "text": "pub mod page;"
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "src/routes/mod.rs"
+        ],
+        "matches": "^pub mod auth;"
+      },
+      "say": [
+        "# declare the module, in src/routes/mod.rs:",
+        "#   pub mod auth;"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "after": "^pub mod api;",
+            "text": "pub mod auth;"
+          },
+          {
+            "after": "^pub mod ",
+            "text": "pub mod auth;"
+          },
+          {
+            "at": "end",
+            "text": "pub mod auth;"
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "src/routes/web.rs"
+        ],
+        "matches": "auth::routes\\(route\\)"
+      },
+      "say": [
+        "# add the routes in src/routes/web.rs:",
+        "#   super::auth::routes(route);"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "after": "^pub fn routes\\(route: &mut Router\\)\\s*\\{\\s*$",
+            "text": "    super::auth::routes(route);\n"
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "src/routes/web.rs"
+        ],
+        "matches": "home::show"
+      },
+      "say": [
+        "# show the welcome page, in src/routes/web.rs, with handlers::home in place of handlers::welcome:",
+        "#   route.get(\"/\", home::show);"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "replace": "handlers::welcome;([\\s\\S]*?)\\bwelcome::show\\b",
+            "text": "handlers::home;$1home::show"
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "src/models/user.rs"
+        ],
+        "matches": "derive\\([^)]*MustVerifyEmail"
+      },
+      "say": [
+        "# in src/models/user.rs, derive laravel::auth::MustVerifyEmail on User"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "replace": "#\\[derive\\(Authenticatable\\)\\]",
+            "text": "#[derive(Authenticatable, laravel::auth::MustVerifyEmail)]"
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "src/models/user.rs"
+        ],
+        "matches": "^\\s*pub two_factor:"
+      },
+      "say": [
+        "# in src/models/user.rs, add to User:",
+        "#   #[serde(skip)]",
+        "#   pub two_factor: Option<laravel::crypt::Encrypted<laravel::auth::TwoFactorCredentials>>,"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "replace": "^use laravel::auth::\\{Authenticatable, RememberToken\\};\\n([\\s\\S]*?)^    pub remember_token: Option<RememberToken>,",
+            "text": "use laravel::auth::{Authenticatable, RememberToken, TwoFactorCredentials};\nuse laravel::crypt::Encrypted;\n$1    pub remember_token: Option<RememberToken>,\n    #[serde(skip)]\n    pub two_factor: Option<Encrypted<TwoFactorCredentials>>,"
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "src/models/user.rs"
+        ],
+        "matches": "for laravel::mail::Address"
+      },
+      "say": [
+        "# in src/models/user.rs, implement From<&User> for laravel::mail::Address"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "at": "end",
+            "text": "\nimpl From<&User> for laravel::mail::Address {\n    fn from(user: &User) -> Self {\n        Self::new(&user.email).with_name(&user.name)\n    }\n}"
+          }
+        ]
+      }
+    },
+    "npm install",
+    "laravel migrate",
+    "laravel dev   # then open /register"
+  ]
+}

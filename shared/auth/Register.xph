@@ -1,0 +1,80 @@
+---
+import Button from "../components/Button.xph";
+import Input from "../components/Input.xph";
+import InputError from "../components/InputError.xph";
+import Label from "../components/Label.xph";
+import PasswordInput from "../components/PasswordInput.xph";
+import TextLink from "../components/TextLink.xph";
+import { Form, Lang, Route } from "../laravel.js";
+import Auth from "../layouts/Auth.xph";
+import type { FormState } from "../types";
+
+export interface Props extends FormState {}
+---
+
+<Auth
+  title={Lang.t("Register")}
+  heading={Lang.t("Create an account")}
+  description={Lang.t("Enter your details below to create your account")}
+>
+  <form method="post" action={Route.url("/register")} class="grid gap-6">
+    {Form.csrf()}
+    <div class="grid gap-2">
+      <Label for="name" value={Lang.t("Name")} />
+      <Input
+        id="name"
+        name="name"
+        value={props.old.name}
+        placeholder={Lang.t("Full name")}
+        autocomplete="name"
+        required
+        autofocus
+        invalid={!!props.errors.name}
+      />
+      <InputError messages={props.errors.name} />
+    </div>
+    <div class="grid gap-2">
+      <Label for="email" value={Lang.t("Email address")} />
+      <Input
+        id="email"
+        name="email"
+        value={props.old.email}
+        type="email"
+        placeholder="email@example.com"
+        autocomplete="email"
+        required
+        invalid={!!props.errors.email}
+      />
+      <InputError messages={props.errors.email} />
+    </div>
+    <div class="grid gap-2">
+      <Label for="password" value={Lang.t("Password")} />
+      <PasswordInput
+        id="password"
+        name="password"
+        autocomplete="new-password"
+        placeholder={Lang.t("Password")}
+        required
+        invalid={!!props.errors.password}
+      />
+      <InputError messages={props.errors.password} />
+    </div>
+    <div class="grid gap-2">
+      <Label for="password_confirmation" value={Lang.t("Confirm password")} />
+      <PasswordInput
+        id="password_confirmation"
+        name="password_confirmation"
+        autocomplete="new-password"
+        placeholder={Lang.t("Confirm password")}
+        required
+        invalid={!!props.errors.password_confirmation}
+      />
+      <InputError messages={props.errors.password_confirmation} />
+    </div>
+    <Button class="mt-2 w-full">{Lang.t("Create account")}</Button>
+  </form>
+  <p class="text-center text-sm text-muted-foreground">
+    {Lang.t("Already have an account?")}
+    <TextLink href={Route.url("/login")}>{Lang.t("Log in")}</TextLink>
+  </p>
+</Auth>

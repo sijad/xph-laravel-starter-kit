@@ -1,0 +1,43 @@
+---
+import { Lang } from "../laravel.js";
+
+export interface Props {
+  id: string;
+  autofocus?: boolean;
+  invalid?: boolean;
+}
+
+const slots = [0, 1, 2, 3, 4, 5];
+---
+
+<!-- One input for the whole code, so that pasting and autofill work, drawn as six boxes. -->
+<div class="relative mx-auto w-fit" x-data="{ value: '', focused: false }">
+  <input
+    id={props.id}
+    name="code"
+    type="text"
+    inputmode="numeric"
+    pattern="[0-9]*"
+    maxlength="6"
+    autocomplete="one-time-code"
+    required
+    autofocus={props.autofocus}
+    aria-label={Lang.t("Authentication code")}
+    aria-invalid={props.invalid ? "true" : undefined}
+    x-model="value"
+    x-on:focus="focused = true"
+    x-on:blur="focused = false"
+    class="absolute inset-0 z-10 size-full cursor-text opacity-0"
+  />
+  <div class="flex" aria-hidden="true">
+    {slots.map((slot) => (
+      <span
+        class="flex size-9 items-center justify-center border-y border-r border-input text-sm shadow-xs transition-all first:rounded-l-md first:border-l last:rounded-r-md"
+        class:list={[props.invalid && "border-destructive"]}
+        data-slot={slot}
+        x-bind:class="focused && Math.min(value.length, 5) === Number($el.dataset.slot) && 'z-1 border-ring ring-[3px] ring-ring/50'"
+        x-text="value[$el.dataset.slot] ?? ''"
+      ></span>
+    ))}
+  </div>
+</div>

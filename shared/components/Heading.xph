@@ -1,0 +1,11 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+}
+---
+
+<header>
+  <h2 class="mb-0.5 text-base font-medium">{props.title}</h2>
+  <p class="text-sm text-muted-foreground">{props.description}</p>
+</header>

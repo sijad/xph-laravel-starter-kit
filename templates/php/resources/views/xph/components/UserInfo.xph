@@ -1,0 +1,20 @@
+---
+import type { User } from "../types";
+
+export interface Props {
+  user: User;
+  email?: boolean;
+}
+---
+
+<span
+  class="flex size-8 shrink-0 items-center justify-center rounded-full bg-neutral-200 text-black dark:bg-neutral-700 dark:text-white"
+  aria-hidden="true"
+  >{props.user.initials}</span
+>
+<span class="grid flex-1 text-left text-sm leading-tight">
+  <span class="truncate font-medium">{props.user.name}</span>
+  {props.email && <span class="truncate text-xs text-muted-foreground"
+    >{props.user.email}</span
+  >}
+</span>

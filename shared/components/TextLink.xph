@@ -1,0 +1,23 @@
+---
+export interface Props {
+  /** Without it, this is a button. */
+  href?: string;
+  type?: "button" | "submit";
+  /** An Alpine expression to run on click. */
+  click?: string;
+  class?: string;
+}
+
+const link =
+  "text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500";
+---
+
+{props.href ? (
+  <a href={props.href} class:list={[link, props.class]}><slot /></a>
+) : (
+  <button
+    type={props.type ?? "submit"}
+    x-on:click={props.click}
+    class:list={[link, props.class]}
+  ><slot /></button>
+)}

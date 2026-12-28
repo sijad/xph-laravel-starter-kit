@@ -1,0 +1,6 @@
+{
+    "license": "MIT",
+    "require-dev": {
+        "laravel/pint": "^1.0"
+    }
+}

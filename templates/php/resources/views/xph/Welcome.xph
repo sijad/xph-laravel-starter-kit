@@ -1,0 +1,43 @@
+---
+import AppLogoIcon from "./components/AppLogoIcon.xph";
+import Button from "./components/Button.xph";
+import { App, Lang, Route } from "./laravel.js";
+import Html from "./layouts/Html.xph";
+
+export interface Props {
+  authenticated: boolean;
+  /** Where the documentation of the framework is. */
+  docs: string;
+}
+---
+
+<Html>
+  <div class="flex min-h-svh flex-col">
+    <header class="mx-auto w-full max-w-7xl p-4 sm:px-6 lg:px-8">
+      <nav class="flex justify-end gap-2">
+        {props.authenticated ? (
+          <Button variant="outline" size="sm" href={Route.url("/dashboard")}
+            >{Lang.t("Dashboard")}</Button
+          >
+        ) : (
+          <>
+            <Button variant="ghost" size="sm" href={Route.url("/login")}
+              >{Lang.t("Log in")}</Button
+            >
+            <Button variant="outline" size="sm" href={Route.url("/register")}
+              >{Lang.t("Register")}</Button
+            >
+          </>
+        )}
+      </nav>
+    </header>
+
+    <main
+      class="flex grow flex-col items-center justify-center gap-6 px-6 pb-24 text-center"
+    >
+      <AppLogoIcon class="size-16 fill-current" />
+      <h1 class="text-2xl font-semibold tracking-tight">{App.name()}</h1>
+      <Button href={props.docs}>{Lang.t("Documentation")}</Button>
+    </main>
+  </div>
+</Html>

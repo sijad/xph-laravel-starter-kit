@@ -1,0 +1,87 @@
+---
+import Button from "../components/Button.xph";
+import Input from "../components/Input.xph";
+import InputError from "../components/InputError.xph";
+import OtpInput from "../components/OtpInput.xph";
+import TextLink from "../components/TextLink.xph";
+import { Form, Lang, Route } from "../laravel.js";
+import Auth from "../layouts/Auth.xph";
+import type { FormState } from "../types";
+
+export interface Props extends FormState {}
+---
+
+<Auth title={Lang.t("Two-factor authentication")}>
+  <div slot="heading" class="space-y-2 text-center">
+    <h1 class="text-xl font-medium">{Lang.t("Two-factor authentication")}</h1>
+    <p class="text-sm text-muted-foreground">
+      {Lang.t("Please confirm access to your account to finish logging in.")}
+    </p>
+  </div>
+
+  <div
+    x-data={`{ recovery: ${props.errors.recovery_code ? "true" : "false"} }`}
+  >
+    <form
+      method="post"
+      action={Route.url("/two-factor-challenge")}
+      class="space-y-4"
+      x-show="! recovery"
+      style={props.errors.recovery_code ? "display: none" : undefined}
+    >
+      {Form.csrf()}
+      <p class="text-center text-sm text-muted-foreground">
+        {Lang.t(
+          "Enter the authentication code provided by your authenticator application.",
+        )}
+      </p>
+      <OtpInput
+        id="code"
+        autofocus={!props.errors.recovery_code}
+        invalid={!!props.errors.code}
+      />
+      <div class="text-center"><InputError messages={props.errors.code} /></div>
+      <Button class="w-full">{Lang.t("Continue")}</Button>
+      <p class="text-center text-sm text-muted-foreground">
+        {Lang.t("or you can")}
+        <TextLink
+          type="button"
+          click="recovery = true; $nextTick(() => document.getElementById('recovery_code').focus())"
+          >{Lang.t("log in using a recovery code")}</TextLink
+        >
+      </p>
+    </form>
+
+    <form
+      method="post"
+      action={Route.url("/two-factor-challenge")}
+      class="space-y-4"
+      x-show="recovery"
+      style={props.errors.recovery_code ? undefined : "display: none"}
+    >
+      {Form.csrf()}
+      <p class="text-center text-sm text-muted-foreground">
+        {Lang.t("Enter one of your emergency recovery codes.")}
+      </p>
+      <Input
+        id="recovery_code"
+        name="recovery_code"
+        placeholder={Lang.t("Recovery code")}
+        autocomplete="off"
+        autofocus={!!props.errors.recovery_code}
+        required
+        invalid={!!props.errors.recovery_code}
+      />
+      <InputError messages={props.errors.recovery_code} />
+      <Button class="w-full">{Lang.t("Continue")}</Button>
+      <p class="text-center text-sm text-muted-foreground">
+        {Lang.t("or you can")}
+        <TextLink
+          type="button"
+          click="recovery = false; $nextTick(() => document.getElementById('code').focus())"
+          >{Lang.t("log in using an authentication code")}</TextLink
+        >
+      </p>
+    </form>
+  </div>
+</Auth>

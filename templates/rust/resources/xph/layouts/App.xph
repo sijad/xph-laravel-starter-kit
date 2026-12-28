@@ -1,0 +1,59 @@
+---
+import Icon from "../components/Icon.xph";
+import { Lang } from "../laravel.js";
+import type { User } from "../types";
+import Html from "./Html.xph";
+import Sidebar from "./Sidebar.xph";
+
+export interface Props {
+  user: User;
+  title: string;
+  /** The link that the sidebar highlights. */
+  current: "dashboard" | "settings";
+}
+---
+
+<Html title={props.title}>
+  <div
+    class="min-h-svh bg-sidebar"
+    x-data="{
+      drawer: false,
+      toggle() {
+        if (matchMedia('(width < 48rem)').matches) return this.drawer = ! this.drawer
+        const root = document.documentElement
+        root.dataset.sidebar = root.dataset.sidebar === 'collapsed' ? 'expanded' : 'collapsed'
+        localStorage.setItem('sidebar', root.dataset.sidebar)
+      },
+    }"
+    x-on:keydown.escape.window="drawer = false"
+  >
+    <Sidebar user={props.user} current={props.current} />
+
+    <div
+      class="flex min-h-svh flex-col transition-[padding] duration-200 ease-linear md:py-2 md:pr-2 md:pl-64 collapsed:pl-16"
+    >
+      <div
+        class="flex min-w-0 flex-1 flex-col bg-background md:rounded-xl md:shadow-sm"
+      >
+        <header
+          class="flex h-16 shrink-0 items-center gap-2 border-b border-sidebar-border/50 px-6 md:px-4"
+        >
+          <button
+            type="button"
+            x-on:click="toggle()"
+            aria-controls="sidebar"
+            aria-label={Lang.t("Toggle sidebar")}
+            class="-ml-1 flex size-7 items-center justify-center rounded-md outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          >
+            <Icon name="panel-left" />
+          </button>
+          <span class="text-sm">{props.title}</span>
+        </header>
+
+        <main class="flex flex-1 flex-col">
+          <slot />
+        </main>
+      </div>
+    </div>
+  </div>
+</Html>

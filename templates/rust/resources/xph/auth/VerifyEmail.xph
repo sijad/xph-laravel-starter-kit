@@ -1,0 +1,39 @@
+---
+import Button from "../components/Button.xph";
+import Status from "../components/Status.xph";
+import TextLink from "../components/TextLink.xph";
+import { Form, Lang, Route } from "../laravel.js";
+import Auth from "../layouts/Auth.xph";
+
+export interface Props {
+  status?: string;
+}
+---
+
+<Auth
+  title={Lang.t("Email verification")}
+  heading={Lang.t("Verify email")}
+  description={Lang.t(
+    "Please verify your email address by clicking on the link we just emailed to you.",
+  )}
+>
+  <Status
+    message={
+      props.status === "verification-link-sent"
+        ? Lang.t(
+            "A new verification link has been sent to the email address you provided during registration.",
+          )
+        : undefined
+    }
+  />
+  <div class="space-y-6 text-center">
+    <form method="post" action={Route.url("/email/verification-notification")}>
+      {Form.csrf()}
+      <Button variant="secondary">{Lang.t("Resend verification email")}</Button>
+    </form>
+    <form method="post" action={Route.url("/logout")}>
+      {Form.csrf()}
+      <TextLink class="text-sm">{Lang.t("Log out")}</TextLink>
+    </form>
+  </div>
+</Auth>

@@ -1,0 +1,57 @@
+---
+import "../app.css";
+import { App, Form, Lang } from "../laravel.js";
+
+export interface Props {
+  title?: string;
+}
+---
+
+<!doctype html>
+<html lang={Lang.locale()}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content={Form.token()} />
+
+    <title>{props.title ? `${props.title} - ${App.name()}` : App.name()}</title>
+
+    <!-- Runs before the page is painted, so that it doesn't flash in the other theme. -->
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const system = matchMedia("(prefers-color-scheme: dark)");
+        const apply = () => {
+          const chosen = localStorage.getItem("appearance") ?? "system";
+          const dark =
+            chosen === "dark" || (chosen === "system" && system.matches);
+          root.classList.toggle("dark", dark);
+          root.style.colorScheme = dark ? "dark" : "light";
+        };
+        window.setAppearance = (value) => {
+          localStorage.setItem("appearance", value);
+          apply();
+        };
+        apply();
+        system.addEventListener("change", apply);
+        addEventListener("storage", apply);
+        root.dataset.sidebar = localStorage.getItem("sidebar") ?? "expanded";
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.bunny.net" />
+    <link
+      href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-background font-sans text-foreground antialiased">
+    <slot />
+  </body>
+</html>
+
+<script>
+  import Alpine from "alpinejs";
+
+  Alpine.start();
+</script>

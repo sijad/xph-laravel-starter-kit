@@ -1,0 +1,361 @@
+{
+  "description": "The xph Laravel Starter Kit: login, registration, password reset, email verification, two-factor authentication and settings.",
+  "files": [
+    ".prettierrc",
+    "app/Actions/Fortify/CreateNewUser.php",
+    "app/Actions/Fortify/ResetUserPassword.php",
+    "app/Concerns/PasswordValidationRules.php",
+    "app/Concerns/ProfileValidationRules.php",
+    "app/Http/Controllers/HomeController.php",
+    "app/Http/Controllers/Settings/ProfileController.php",
+    "app/Http/Controllers/Settings/RecoveryCodeController.php",
+    "app/Http/Controllers/Settings/SecurityController.php",
+    "app/Http/Controllers/Settings/TwoFactorQrCodeController.php",
+    "app/Http/Controllers/Settings/TwoFactorSecretKeyController.php",
+    "app/Http/Requests/Settings/PasswordUpdateRequest.php",
+    "app/Http/Requests/Settings/ProfileDeleteRequest.php",
+    "app/Http/Requests/Settings/ProfileUpdateRequest.php",
+    "app/Http/Requests/Settings/TwoFactorAuthenticationRequest.php",
+    "app/Http/Responses/FailedPasswordResetResponse.php",
+    "app/Http/Responses/PasswordResetLinkResponse.php",
+    "app/Providers/FortifyServiceProvider.php",
+    "app/View/Page.php",
+    "config/fortify.php",
+    "database/migrations/2025_08_14_170933_add_two_factor_columns_to_users_table.php",
+    "postcss.config.js",
+    "resources/views/xph/Dashboard.xph",
+    "resources/views/xph/Welcome.xph",
+    "resources/views/xph/app.css",
+    "resources/views/xph/auth/ConfirmPassword.xph",
+    "resources/views/xph/auth/ForgotPassword.xph",
+    "resources/views/xph/auth/Login.xph",
+    "resources/views/xph/auth/Register.xph",
+    "resources/views/xph/auth/ResetPassword.xph",
+    "resources/views/xph/auth/TwoFactorChallenge.xph",
+    "resources/views/xph/auth/VerifyEmail.xph",
+    "resources/views/xph/components/AppLogoIcon.xph",
+    "resources/views/xph/components/Button.xph",
+    "resources/views/xph/components/Heading.xph",
+    "resources/views/xph/components/Icon.xph",
+    "resources/views/xph/components/Input.xph",
+    "resources/views/xph/components/InputError.xph",
+    "resources/views/xph/components/Label.xph",
+    "resources/views/xph/components/Modal.xph",
+    "resources/views/xph/components/OtpInput.xph",
+    "resources/views/xph/components/PasswordInput.xph",
+    "resources/views/xph/components/PlaceholderPattern.xph",
+    "resources/views/xph/components/SidebarLink.xph",
+    "resources/views/xph/components/Status.xph",
+    "resources/views/xph/components/TextLink.xph",
+    "resources/views/xph/components/UserInfo.xph",
+    "resources/views/xph/laravel.js",
+    "resources/views/xph/layouts/App.xph",
+    "resources/views/xph/layouts/Auth.xph",
+    "resources/views/xph/layouts/Html.xph",
+    "resources/views/xph/layouts/Settings.xph",
+    "resources/views/xph/layouts/Sidebar.xph",
+    "resources/views/xph/settings/Appearance.xph",
+    "resources/views/xph/settings/DeleteAccount.xph",
+    "resources/views/xph/settings/Profile.xph",
+    "resources/views/xph/settings/RecoveryCodes.xph",
+    "resources/views/xph/settings/Security.xph",
+    "resources/views/xph/settings/TwoFactor.xph",
+    "resources/views/xph/types.ts",
+    "routes/settings.php",
+    "tests/CreatesTwoFactorUsers.php",
+    "tests/Feature/Auth/AuthenticationTest.php",
+    "tests/Feature/Auth/EmailVerificationTest.php",
+    "tests/Feature/Auth/PasswordConfirmationTest.php",
+    "tests/Feature/Auth/PasswordResetTest.php",
+    "tests/Feature/Auth/RegistrationTest.php",
+    "tests/Feature/Auth/TwoFactorChallengeTest.php",
+    "tests/Feature/Auth/VerificationNotificationTest.php",
+    "tests/Feature/DashboardTest.php",
+    "tests/Feature/HomeTest.php",
+    "tests/Feature/Settings/ProfileUpdateTest.php",
+    "tests/Feature/Settings/SecurityTest.php",
+    "xph.config.ts"
+  ],
+  "target": "php",
+  "srcDir": "resources",
+  "output": "`storage/framework/xph/` and `public/xph/`",
+  "scripts": {
+    "xph:build": "xph build",
+    "xph:dev": "xph dev",
+    "xph:check": "xph check",
+    "format": "prettier --write 'resources/views/xph/**/*.xph'",
+    "format:check": "prettier --check 'resources/views/xph/**/*.xph'"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.0",
+    "@types/alpinejs": "^3.17.0",
+    "alpinejs": "^3.17.0",
+    "prettier": "^3.9.10",
+    "prettier-plugin-xph": "^0.2.0",
+    "tailwindcss": "^4.3.0",
+    "xph-laravel": "^0.1.0"
+  },
+  "gitignore": [
+    "/storage/framework/xph",
+    "/public/xph"
+  ],
+  "agents": "### xph Laravel Starter Kit\n\n- `laravel.js` has Laravel's helpers for components. Tailwind CSS is set up in `app.css`, and Alpine in `layouts/Html.xph`.\n- Render a page with `App\\View\\Page::render('auth/Login', [...props])`. `Page::form()` gives the errors, old input and status that pages with a form need.\n- Deploy with `npx xph build` and `php artisan vendor:publish --tag=xph-assets --force`.",
+  "next": [
+    {
+      "unless": {
+        "files": [
+          "composer.json"
+        ],
+        "matches": "\"laravel/fortify\""
+      },
+      "say": [
+        "composer require xph/laravel:^0.1 laravel/fortify:^1.45"
+      ]
+    },
+    {
+      "unless": {
+        "files": [
+          "config/filesystems.php"
+        ],
+        "matches": "framework/xph"
+      },
+      "say": [
+        "# link the built assets: add to the 'links' array in config/filesystems.php:",
+        "#   public_path('xph') => storage_path('framework/xph/assets'),"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "after": "^\\s*public_path\\('storage'\\)\\s*=>",
+            "text": "public_path('xph') => storage_path('framework/xph/assets'),"
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "routes/web.php"
+        ],
+        "matches": "settings\\.php"
+      },
+      "say": [
+        "# load the routes at the end of routes/web.php:",
+        "#   require __DIR__.'/settings.php';"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "at": "end",
+            "text": "\nrequire __DIR__.'/settings.php';"
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "routes/web.php"
+        ],
+        "matches": "HomeController"
+      },
+      "say": [
+        "# show the welcome page, in routes/web.php:",
+        "#   Route::get('/', App\\Http\\Controllers\\HomeController::class);"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "replace": "^use Illuminate\\\\Support\\\\Facades\\\\Route;([\\s\\S]*?)^Route::get\\('/', function \\(\\) \\{\\s*return view\\('welcome'\\);\\s*\\}\\);",
+            "text": "use App\\Http\\Controllers\\HomeController;\nuse Illuminate\\Support\\Facades\\Route;$1Route::get('/', HomeController::class);"
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "app/Models/User.php"
+        ],
+        "matches": "^use Illuminate\\\\Contracts\\\\Auth\\\\MustVerifyEmail;"
+      },
+      "say": [
+        "# in app/Models/User.php, import Illuminate\\Contracts\\Auth\\MustVerifyEmail"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "replace": "^// use Illuminate\\\\Contracts\\\\Auth\\\\MustVerifyEmail;\\nuse Database\\\\Factories\\\\UserFactory;",
+            "text": "use Database\\Factories\\UserFactory;\nuse Illuminate\\Contracts\\Auth\\MustVerifyEmail;"
+          },
+          {
+            "replace": "^// use Illuminate\\\\Contracts\\\\Auth\\\\MustVerifyEmail;",
+            "text": "use Illuminate\\Contracts\\Auth\\MustVerifyEmail;"
+          },
+          {
+            "replace": "^use ",
+            "text": "use Illuminate\\Contracts\\Auth\\MustVerifyEmail;\nuse "
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "app/Models/User.php"
+        ],
+        "matches": "implements [^{]*MustVerifyEmail"
+      },
+      "say": [
+        "# in app/Models/User.php, make User implement MustVerifyEmail"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "replace": "^class User extends Authenticatable$",
+            "text": "class User extends Authenticatable implements MustVerifyEmail"
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "app/Models/User.php"
+        ],
+        "matches": "^use Laravel\\\\Fortify\\\\TwoFactorAuthenticatable;"
+      },
+      "say": [
+        "# in app/Models/User.php, import Laravel\\Fortify\\TwoFactorAuthenticatable"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "after": "^use Illuminate\\\\Notifications\\\\Notifiable;",
+            "text": "use Laravel\\Fortify\\TwoFactorAuthenticatable;"
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "app/Models/User.php"
+        ],
+        "matches": "^\\s+use [^;]*TwoFactorAuthenticatable"
+      },
+      "say": [
+        "# in app/Models/User.php, use the TwoFactorAuthenticatable trait in User"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "replace": "^    use HasFactory, Notifiable;",
+            "text": "    use HasFactory, Notifiable, TwoFactorAuthenticatable;"
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "app/Models/User.php"
+        ],
+        "matches": "Hidden\\(\\[[^\\]]*two_factor_secret"
+      },
+      "say": [
+        "# in app/Models/User.php, hide 'two_factor_secret' and 'two_factor_recovery_codes'"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "replace": "#\\[Hidden\\(\\['password', 'remember_token'\\]\\)\\]",
+            "text": "#[Hidden(['password', 'two_factor_secret', 'two_factor_recovery_codes', 'remember_token'])]"
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "app/Models/User.php"
+        ],
+        "matches": "'two_factor_confirmed_at' => 'datetime'"
+      },
+      "say": [
+        "# in app/Models/User.php, cast 'two_factor_confirmed_at' to 'datetime'"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "after": "^\\s*'password' => 'hashed',",
+            "text": "'two_factor_confirmed_at' => 'datetime',"
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "bootstrap/providers.php"
+        ],
+        "matches": "FortifyServiceProvider"
+      },
+      "say": [
+        "# register App\\Providers\\FortifyServiceProvider in bootstrap/providers.php"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "replace": "^use App\\\\Providers\\\\AppServiceProvider;([\\s\\S]*?)^    AppServiceProvider::class,",
+            "text": "use App\\Providers\\AppServiceProvider;\nuse App\\Providers\\FortifyServiceProvider;$1    AppServiceProvider::class,\n    FortifyServiceProvider::class,"
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "bootstrap/app.php"
+        ],
+        "matches": "authenticateSessions"
+      },
+      "say": [
+        "# end other sessions when a password changes: in withMiddleware in bootstrap/app.php, add",
+        "#   $middleware->authenticateSessions();"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "after": "^\\s*->withMiddleware\\(function \\(Middleware \\$middleware\\)",
+            "text": "    // A new password ends the user's other sessions.\n    $middleware->authenticateSessions();"
+          }
+        ]
+      }
+    },
+    {
+      "unless": {
+        "files": [
+          "bootstrap/app.php"
+        ],
+        "matches": "trustHosts"
+      },
+      "say": [
+        "# don't let requests choose the host of links in emails: in withMiddleware in bootstrap/app.php, add",
+        "#   $middleware->trustHosts();"
+      ],
+      "edit": {
+        "insert": [
+          {
+            "after": "^\\s*->withMiddleware\\(function \\(Middleware \\$middleware\\)",
+            "text": "    // Links in emails have the request's host, so only accept APP_URL's and its subdomains.\n    $middleware->trustHosts();"
+          }
+        ]
+      }
+    },
+    "npm install",
+    "npx xph build && php artisan storage:link",
+    "php artisan migrate",
+    "composer run dev   # then open /register"
+  ]
+}

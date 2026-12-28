@@ -1,0 +1,61 @@
+---
+import Button from "../components/Button.xph";
+import { Lang, Route } from "../laravel.js";
+import type { User } from "../types";
+import App from "./App.xph";
+
+export interface Props {
+  user: User;
+  title: string;
+  current: "profile" | "security" | "appearance";
+}
+---
+
+<App user={props.user} title={props.title} current="settings">
+  <div class="px-4 py-6">
+    <header class="mb-8 space-y-0.5">
+      <h1 class="text-xl font-semibold tracking-tight">{Lang.t("Settings")}</h1>
+      <p class="text-sm text-muted-foreground">
+        {Lang.t("Manage your profile and account settings")}
+      </p>
+    </header>
+
+    <div class="flex flex-col lg:flex-row lg:space-x-12">
+      <nav
+        class="flex w-full max-w-xl flex-col space-y-1 lg:w-48"
+        aria-label={Lang.t("Settings")}
+      >
+        <Button
+          variant="ghost"
+          size="sm"
+          class="w-full justify-start!"
+          href={Route.url("/settings/profile")}
+          current={props.current === "profile"}
+          >{Lang.t("Profile")}</Button
+        >
+        <Button
+          variant="ghost"
+          size="sm"
+          class="w-full justify-start!"
+          href={Route.url("/settings/security")}
+          current={props.current === "security"}
+          >{Lang.t("Security")}</Button
+        >
+        <Button
+          variant="ghost"
+          size="sm"
+          class="w-full justify-start!"
+          href={Route.url("/settings/appearance")}
+          current={props.current === "appearance"}
+          >{Lang.t("Appearance")}</Button
+        >
+      </nav>
+
+      <hr class="my-6 lg:hidden" />
+
+      <div class="max-w-xl flex-1 space-y-12">
+        <slot />
+      </div>
+    </div>
+  </div>
+</App>

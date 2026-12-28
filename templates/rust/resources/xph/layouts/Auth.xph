@@ -1,0 +1,38 @@
+---
+import AppLogoIcon from "../components/AppLogoIcon.xph";
+import { App, Route } from "../laravel.js";
+import Html from "./Html.xph";
+
+export interface Props {
+  title: string;
+  heading?: string;
+  description?: string;
+}
+---
+
+<Html title={props.title}>
+  <main
+    class="flex min-h-svh flex-col items-center justify-center gap-6 p-6 md:p-10"
+  >
+    <div class="flex w-full max-w-sm flex-col gap-8">
+      <div class="flex flex-col items-center gap-4">
+        <a
+          href={Route.url("/")}
+          aria-label={App.name()}
+          class="mb-1 rounded-md"
+        >
+          <AppLogoIcon class="size-9 fill-current" />
+        </a>
+
+        <slot name="heading">
+          <div class="space-y-2 text-center">
+            <h1 class="text-xl font-medium">{props.heading ?? props.title}</h1>
+            <p class="text-sm text-muted-foreground">{props.description}</p>
+          </div>
+        </slot>
+      </div>
+
+      <slot />
+    </div>
+  </main>
+</Html>

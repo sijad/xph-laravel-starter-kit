@@ -1,0 +1,4 @@
+{
+    "plugins": ["prettier-plugin-xph"],
+    "overrides": [{ "files": "*.xph", "options": { "tabWidth": 2 } }]
+}

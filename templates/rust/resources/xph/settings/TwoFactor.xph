@@ -1,0 +1,155 @@
+---
+import Button from "../components/Button.xph";
+import Heading from "../components/Heading.xph";
+import Icon from "../components/Icon.xph";
+import InputError from "../components/InputError.xph";
+import Modal from "../components/Modal.xph";
+import OtpInput from "../components/OtpInput.xph";
+import { Form, Lang, Route } from "../laravel.js";
+import type { TwoFactorSetup } from "../types";
+import RecoveryCodes from "./RecoveryCodes.xph";
+
+export interface Props {
+  setup?: TwoFactorSetup;
+  errors: Record<string, string[]>;
+  recoveryCodes?: string[];
+  status?: string;
+}
+---
+
+<!-- The QR code is white in dark mode too, so that every app can scan it. -->
+<section class="space-y-6" x-data>
+  <Heading
+    title={Lang.t("Two-factor authentication")}
+    description={Lang.t("Manage your two-factor authentication settings")}
+  />
+
+  {props.recoveryCodes ? (
+    <>
+      <p class="text-sm text-muted-foreground">
+        {Lang.t(
+          "You will be prompted for a secure, random pin during login, which you can retrieve from the TOTP-supported application on your phone.",
+        )}
+      </p>
+      <form method="post" action={Route.url("/user/two-factor-authentication")}>
+        {Form.csrf()}
+        {Form.method("DELETE")}
+        <Button variant="destructive">{Lang.t("Disable 2FA")}</Button>
+      </form>
+      <RecoveryCodes
+        codes={props.recoveryCodes}
+        show={
+          props.status === "two-factor-authentication-confirmed" ||
+          props.status === "recovery-codes-generated"
+        }
+      />
+    </>
+  ) : (
+    <>
+      <p class="text-sm text-muted-foreground">
+        {Lang.t(
+          "When you enable two-factor authentication, you will be prompted for a secure pin during login. This pin can be retrieved from a TOTP-supported application on your phone.",
+        )}
+      </p>
+      {props.setup ? (
+        <Button
+          type="button"
+          click="$dispatch('open-modal', 'two-factor-setup')"
+          ><Icon name="shield-check" />{Lang.t("Continue setup")}</Button
+        >
+      ) : (
+        <form
+          method="post"
+          action={Route.url("/user/two-factor-authentication")}
+        >
+          {Form.csrf()}
+          <Button>{Lang.t("Enable 2FA")}</Button>
+        </form>
+      )}
+    </>
+  )}
+
+  {props.setup && <Modal name="two-factor-setup" show>
+    <div
+      x-data={`{ step: ${!!props.errors.code ? "2" : "1"} }`}
+      class="space-y-5"
+    >
+      <div class="space-y-2 px-6 text-center">
+        <h2
+          id="two-factor-setup-title"
+          class="text-lg leading-none font-semibold"
+        >
+          {Lang.t("Enable two-factor authentication")}
+        </h2>
+        <p class="text-sm text-muted-foreground" x-show="step === 1">
+          {Lang.t(
+            "To finish enabling two-factor authentication, scan the QR code or enter the setup key in your authenticator app",
+          )}
+        </p>
+        <p class="text-sm text-muted-foreground" x-show="step === 2" x-cloak>
+          {Lang.t("Enter the 6-digit code from your authenticator app")}
+        </p>
+      </div>
+
+      <div x-show="step === 1" class="space-y-5">
+        <div
+          class="mx-auto aspect-square w-64 rounded-lg border bg-white p-5 [&_svg]:size-full"
+          role="img"
+          aria-label={Lang.t("QR code")}
+          set:html={props.setup.qrCode}
+        />
+        <Button
+          type="button"
+          class="w-full"
+          click="step = 2; $nextTick(() => document.getElementById('setup_code').focus())"
+          >{Lang.t("Continue")}</Button
+        >
+        <p class="text-center text-sm">
+          {Lang.t("or, enter the code manually")}
+        </p>
+        <div class="flex overflow-hidden rounded-xl border">
+          <input
+            type="text"
+            readonly
+            value={props.setup.key}
+            aria-label={Lang.t("Setup key")}
+            x-ref="key"
+            class="min-w-0 flex-1 bg-background p-3 font-mono text-sm outline-none"
+          />
+          <button
+            type="button"
+            x-on:click="navigator.clipboard.writeText($refs.key.value)"
+            aria-label={Lang.t("Copy")}
+            class="border-l px-3 hover:bg-muted"
+          >
+            <Icon name="copy" />
+          </button>
+        </div>
+      </div>
+
+      <form
+        method="post"
+        action={Route.url("/user/confirmed-two-factor-authentication")}
+        x-show="step === 2"
+        x-cloak
+        class="space-y-5"
+      >
+        {Form.csrf()}
+        <OtpInput id="setup_code" invalid={!!props.errors.code} />
+        <div class="text-center">
+          <InputError messages={props.errors.code} />
+        </div>
+        <div class="flex gap-5">
+          <Button
+            variant="outline"
+            type="button"
+            class="flex-1"
+            click="step = 1"
+            >{Lang.t("Back")}</Button
+          >
+          <Button class="flex-1">{Lang.t("Confirm")}</Button>
+        </div>
+      </form>
+    </div>
+  </Modal>}
+</section>

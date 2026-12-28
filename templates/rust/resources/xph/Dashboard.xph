@@ -1,0 +1,32 @@
+---
+import PlaceholderPattern from "./components/PlaceholderPattern.xph";
+import { Lang } from "./laravel.js";
+import App from "./layouts/App.xph";
+import type { User } from "./types";
+
+export interface Props {
+  user: User;
+}
+
+const box =
+  "relative overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border";
+---
+
+<App user={props.user} title={Lang.t("Dashboard")} current="dashboard">
+  <div class="flex flex-1 flex-col gap-4 p-4">
+    <div class="grid auto-rows-min gap-4 md:grid-cols-3">
+      <div class="aspect-video" class:list={[box]}>
+        <PlaceholderPattern id="pattern-1" />
+      </div>
+      <div class="aspect-video" class:list={[box]}>
+        <PlaceholderPattern id="pattern-2" />
+      </div>
+      <div class="aspect-video" class:list={[box]}>
+        <PlaceholderPattern id="pattern-3" />
+      </div>
+    </div>
+    <div class="min-h-screen flex-1 md:min-h-min" class:list={[box]}>
+      <PlaceholderPattern id="pattern-4" />
+    </div>
+  </div>
+</App>

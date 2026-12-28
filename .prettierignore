@@ -1,0 +1,7 @@
+apps/
+vendor/
+package-lock.json
+composer.json
+composer.lock
+# Written by scripts/sync.mjs
+template.json
